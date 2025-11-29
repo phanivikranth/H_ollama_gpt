@@ -1,0 +1,23 @@
+# Core Dependencies
+chromadb>=0.4.22
+ollama>=0.1.7
+streamlit>=1.28.0
+
+# LangChain
+langchain-community>=0.0.20
+langchain-core>=0.1.23
+langchain-text-splitters>=0.0.1
+
+# Document Processing
+PyMuPDF>=1.23.0
+
+# ML Models
+sentence-transformers>=2.2.2
+scikit-learn>=1.3.0
+
+# Utilities
+tiktoken>=0.5.2
+
+# Optional: For better logging and monitoring
+python-dotenv>=1.0.0
+

@@ -1,5 +1,5 @@
 """
-from langchain_community.emmbedding.bedrock import BedrockEmbeddings
+from langchain_community.embedding.bedrock import BedrockEmbeddings
 
 def get_embeddings_function():
     embeddings = BedrockEmbeddings(

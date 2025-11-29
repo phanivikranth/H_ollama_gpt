@@ -176,7 +176,7 @@ def call_llm(context: str, prompt: str):
             break
 
 
-def re_rank_cross_encoders(documents: list[str]) -> tuple[str, list[int]]:
+def re_rank_cross_encoders(prompt: str, documents: list[str]) -> tuple[str, list[int]]:
     """Re-ranks documents using a cross-encoder model for more accurate relevance scoring.
 
     Uses the MS MARCO MiniLM cross-encoder model to re-rank the input documents based on
@@ -184,6 +184,7 @@ def re_rank_cross_encoders(documents: list[str]) -> tuple[str, list[int]]:
     relevant documents along with their indices.
 
     Args:
+        prompt: The query text to rank documents against.
         documents: List of document strings to be re-ranked.
 
     Returns:
@@ -208,9 +209,9 @@ def re_rank_cross_encoders(documents: list[str]) -> tuple[str, list[int]]:
 
 
 if __name__ == "__main__":
+    st.set_page_config(page_title="RAG Question Answer")
     # Document Upload Area
     with st.sidebar:
-        st.set_page_config(page_title="RAG Question Answer")
         uploaded_file = st.file_uploader(
             "Upload your file", type=["pdf"], accept_multiple_files=False
         )
@@ -229,13 +230,13 @@ if __name__ == "__main__":
     st.header("Hem GPT1")
     prompt = st.text_area("Question?")
     ask = st.button(
-        "Sumbit",
+        "Submit",
     )
 
     if ask and prompt:
         results = query_collection(prompt)
         context = results.get("documents")[0]
-        relevant_text, relevant_text_ids = re_rank_cross_encoders(context)
+        relevant_text, relevant_text_ids = re_rank_cross_encoders(prompt, context)
         response = call_llm(context=relevant_text, prompt=prompt)
         st.write_stream(response)
 
